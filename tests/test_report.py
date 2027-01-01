@@ -24,3 +24,7 @@ class ReportTests(unittest.TestCase):
             [sys.executable, "-m", "ledger", "data/example.csv"], text=True
         )
         self.assertEqual(output, "Food: 15.75\nTravel: 20.00\n")
+
+    def test_regression(self):
+        rows = StringIO("category,amount\nFood,10\n Food ,5\n")
+        self.assertEqual(totals(rows), {"Food": Decimal("15")})
